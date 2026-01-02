@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AD Soutelo - Quen Somos</title>
+  <link rel="icon" type="image/png" href="img/escudos/AD Soutelo.png">
+  <link rel="stylesheet" href="css/quen-somos.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+<header>
+  <nav class="navbar">
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <div class="logo">
+      <span>AD SOUTELO</span>
+      <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo">
+    </div>
+
+    <ul id="menu" class="menu">
+      <li><a href="index.html">INICIO</a></li>
+      <li><a href="quen-somos.html" class="active">QUEN SOMOS</a></li>
+      <li><a href="plantilla.html">PLANTEL</a></li>
+      <li><a href="clasificacion.html">CLASIFICACIÓN</a></li>
+      <li><a href="resultados.html">RESULTADOS</a></li>
+      <li><a href="calendario.html">CALENDARIO</a></li>
+                    <li><a href="copa.html">COPA</a></li>
+
+      <li><a href="noticias.html">NOTICIAS</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <main>
+    <!-- Carrusel -->
+    <section class="carrusel">
+      <div class="slides">
+        <div class="slide active">
+          <img src="img/plantilla1.jpeg" alt="Foto 1 AD Soutelo">
+        </div>
+        <div class="slide">
+          <img src="img/plantilla2.jpeg" alt="Foto 2 AD Soutelo">
+        </div>
+        <div class="slide">
+          <img src="img/plantilla3.jpeg" alt="Foto 3 AD Soutelo">
+        </div>
+      </div>
+
+      <div class="controles">
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+      </div>
+
+      <div class="indicadores">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="overlay">
+        <h1>QUEN SOMOS</h1>
+      </div>
+    </section>
+
+    <!-- Info do club -->
+    <section class="info-club">
+      <h2>O noso club</h2>
+      <p>
+        Somos un equipo de fútbol da liga de afeccionados de Salceda de Caselas. 
+        Representamos ao pobo e aos veciños de Soutelo, levando o noso nome con orgullo 
+        por todos os campos. Contamos con moitos anos de historia, un gran palmarés 
+        e estamos de volta máis fortes ca nunca.
+      </p>
+    </section>
+
+    <!-- Redes sociais -->
+    <section class="redes-sociales">
+      <h2>Síguenos nas redes sociais</h2>
+      <div class="tarjetas-redes">
+        <div class="tarjeta">
+          <a href="https://www.instagram.com/adsoutelo" target="_blank" class="redes-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono">
+            <p>Instagram</p>
+            <span>@adsoutelo</span>
+          </a>
+        </div>
+        <div class="tarjeta">
+          <a href="https://www.facebook.com/profile.php?id=61581898517272" target="_blank" class="redes-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" class="icono">
+            <p>Facebook</p>
+            <span>@adsoutelo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AD Soutelo · Un pobo, un sentimento.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("menu");
+      toggle.addEventListener("click", () => menu.classList.toggle("active"));
+      document.querySelectorAll("#menu a").forEach(link =>
+        link.addEventListener("click", () => menu.classList.remove("active"))
+      );
+    });
+  </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* === Menú responsive === */
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => menu.classList.toggle("active"));
+    document.querySelectorAll("#menu a").forEach(link =>
+      link.addEventListener("click", () => menu.classList.remove("active"))
+    );
+  }
+
+  /* === Carrusel (Quen Somos) === */
+  const slides = document.querySelectorAll(".slide");
+  const prev = document.querySelector(".prev");
+  const next = document.querySelector(".next");
+  const dots = document.querySelectorAll(".dot");
+  let index = 0;
+
+  function showSlide(i) {
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle("active", idx === i);
+      dots[idx].classList.toggle("active", idx === i);
+    });
+  }
+
+  function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+  }
+
+  function prevSlide() {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+  }
+
+  /* Controles manuales */
+  if (next && prev) {
+    next.addEventListener("click", nextSlide);
+    prev.addEventListener("click", prevSlide);
+  }
+
+  /* Control por puntos */
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      index = i;
+      showSlide(index);
+    });
+  });
+
+  /* 🔹 Auto-deslizante opcional (cada 5s) */
+  setInterval(nextSlide, 5000);
+});
+</script>
+
+</body>
+</html>

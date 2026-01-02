@@ -1,0 +1,570 @@
+.copa-grupo {
+  border-radius: 28px; /* Esquinas mucho más redondeadas y modernas */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07); /* Sombra más profunda pero suave */
+  margin-bottom: 35px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04); /* Borde casi invisible para definir la forma */
+  background: var(--blanco);
+}
+
+
+.copa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 20px 30px;
+  background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-claro));
+  color: var(--blanco);
+  transition: all 0.3s ease;
+  
+  /* AÑADIDO: Redondeamos solo las esquinas de arriba para que encajen */
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+}
+.copa-header:hover {
+  filter: brightness(1.1); /* Efecto sutil al pasar el ratón */
+}
+
+.copa-header h2 {
+  margin: 0;
+  color: #f0faff; /* Un blanco azulado muy limpio */
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.copa-header {
+  padding: 16px 20px;   /* ↓ antes 22px 26px */
+  min-height: 64px;     /* evita que crezca demasiado */
+}
+
+
+
+.flecha {
+  font-size: 1.4rem;
+  transition: transform .3s ease;
+}
+
+.copa-grupo.abierto .flecha {
+  transform: rotate(180deg);
+}
+
+.copa-equipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  padding: 20px;
+  background: var(--borde-suave);
+}
+
+.copa-equipo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.copa-equipo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.copa-contenido {
+  display: none;
+  padding: 25px;
+  background: var(--blanco);
+}
+
+.copa-grupo.abierto .copa-contenido {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 12px;         /* Reducido de 24px a 12px */
+  padding: 15px;     /* Reducido el padding interno general */
+  align-items: start;
+}
+
+
+/* card base para jornadas y clasificación */
+.copa-jornada,
+.copa-clasificacion {
+  background: var(--blanco);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px var(--sombra);
+  padding: 20px;
+}
+
+
+/* ===============================
+   JORNADAS COPA · NUEVO ESTILO
+================================ */
+
+.copa-jornada {
+  /* Color de fondo diferenciado: un gris/azul muy suave */
+  background-color: #f4f7fc; 
+  border-radius: 22px; /* Redondeado acorde al grupo */
+  border: 1px solid #e1e8f5; /* Borde sutil para separarlo del fondo blanco */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.copa-jornada:hover {
+  transform: translateY(-4px); /* Animación profesional */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.copa-jornada h3 {
+  color: var(--azul-oscuro);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rojo);
+  display: inline-block; /* El subrayado solo ocupa el texto */
+}
+/* partidos */
+.copa-partido {
+  padding: 6px 4px;                 /* ↓ bastante */
+  font-size: 0.9rem;                /* ↓ */
+  font-weight: 600;
+  color: var(--azul-oscuro);
+  border-bottom: 1px dashed rgba(0,0,0,0.12);
+}
+
+/* último partido sin línea */
+.copa-partido:last-child {
+  border-bottom: none;
+}
+
+/* resaltar Soutelo */
+.copa-partido.soutelo {
+  color: var(--rojo);
+  font-weight: 800;
+}
+
+.copa-clasificacion {
+  margin-top: 10px;
+    max-width: 100%;
+
+}
+
+.copa-clasificacion h3 {
+  color: var(--azul-oscuro);
+  margin-bottom: 12px;
+}
+
+.copa-clasificacion table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--sombra);
+    table-layout: auto;
+
+}
+
+.copa-clasificacion th {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  padding: 10px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.copa-clasificacion td {
+  padding: 8px 6px;
+  vertical-align: middle;
+    background: var(--blanco);
+  text-align: center;
+  font-weight: 600;
+}
+
+.copa-clasificacion tr:nth-child(even) td {
+  background: var(--borde-suave);
+}
+
+/* resaltar Soutelo en tabla */
+.copa-clasificacion .soutelo-row td {
+  color: var(--rojo);
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .copa-grupo.abierto .copa-contenido {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .copa-grupo.abierto .copa-contenido {
+    grid-template-columns: 1fr;
+  }
+}
+.copa-clasificacion {
+  margin-top: 30px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 25px;
+  border: 1px solid var(--borde-suave);
+  grid-column: 1 / -1; /* Ocupa todo el ancho */
+}
+/* La clasificación ocupa toda la fila del grid */
+.copa-clasificacion {
+  grid-column: 1 / -1;
+}
+.copa-clasificacion .escudo-equipo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.copa-clasificacion .equipo-con-escudo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* ================================
+   CABECERA COPA (ESTILO LIGA)
+================================ */
+
+/* contenedor superior */
+.copa-completa {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+/* título principal */
+.copa-completa h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.copa-completa h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--rojo);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* hero azul */
+.copa-hero {
+  background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-claro));
+  border-radius: 20px;
+  padding: 70px 20px;
+  box-shadow: 0 10px 30px var(--sombra);
+  margin: 0 auto 60px;
+  max-width: 1100px;
+}
+
+/* contenido hero */
+.copa-hero-content {
+  background: rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 50px 20px;
+  backdrop-filter: blur(4px);
+}
+
+.copa-hero-content h2 {
+  color: var(--blanco);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.copa-hero-content .lema {
+  color: rgba(255,255,255,0.85);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .copa-hero {
+    padding: 50px 16px;
+  }
+
+  .copa-hero-content {
+    padding: 40px 16px;
+  }
+}
+/* ===============================
+   TÍTULO COPA (Copia exacta de Liga)
+================================ */
+
+/* Forzamos que la sección no tenga fondo ni sombras */
+.copa-page .clasificacion-completa {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  text-align: center;
+}
+
+.copa-page .clasificacion-completa h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  text-transform: uppercase;
+  position: relative;
+  /* El margen de 40px es lo que da la separación con la tabla */
+  margin-bottom: 40px; 
+  display: block; /* Cambiado de inline-block a block para que el margen funcione igual */
+}
+
+.copa-page .clasificacion-completa h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--rojo);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* El subtítulo lo hacemos absoluto o con margen negativo 
+   para que no empuje la tabla hacia abajo más de la cuenta */
+.subtitulo-copa {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--azul-oscuro);
+  opacity: 0.85;
+  text-transform: uppercase;
+  margin-top: -30px; /* Sube el texto hacia el h1 */
+  margin-bottom: 30px; /* Separa del siguiente elemento */
+  display: block;
+}
+
+/* El contenedor en Copa NO debe ser una card */
+.copa-page .clasificacion-container {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+.copa-funcionamento {
+  max-width: 900px;
+  margin: 80px auto 40px;
+  text-align: center;
+  color: var(--azul-oscuro);
+}
+
+.copa-funcionamento h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.copa-funcionamento h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--rojo);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.copa-funcionamento p {
+  max-width: 760px;
+  margin: 0 auto 14px;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+/* ===== EQUIPOS COPA · RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .copa-equipos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .copa-equipo {
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .copa-equipo img {
+    width: 28px;
+    height: 28px;
+  }
+}
+/* ===== CLASIFICACIÓN COPA · MOBILE ===== */
+@media (max-width: 768px) {
+
+  /* Ocultar columnas no esenciales */
+  .copa-clasificacion th:nth-child(5),  /* G */
+  .copa-clasificacion th:nth-child(6),  /* E */
+  .copa-clasificacion th:nth-child(7),  /* P */
+  .copa-clasificacion th:nth-child(8),  /* GF */
+  .copa-clasificacion th:nth-child(9),  /* GC */
+  .copa-clasificacion th:nth-child(10), /* DG */
+  .copa-clasificacion td:nth-child(5),
+  .copa-clasificacion td:nth-child(6),
+  .copa-clasificacion td:nth-child(7),
+  .copa-clasificacion td:nth-child(8),
+  .copa-clasificacion td:nth-child(9),
+  .copa-clasificacion td:nth-child(10) {
+    display: none;
+  }
+
+  /* Ajustes visuales */
+  .copa-clasificacion table {
+    font-size: 0.85rem;
+  }
+
+  .copa-clasificacion th,
+  .copa-clasificacion td {
+    padding: 8px 4px;
+  }
+
+  .copa-clasificacion .equipo-con-escudo {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .copa-clasificacion .escudo-equipo {
+    width: 22px;
+    height: 22px;
+  }
+}
+body {
+  overflow-x: hidden;
+}
+@media (max-width: 768px) {
+  .copa-jornada {
+    padding: 12px 12px;
+  }
+
+  .copa-jornada h3 {
+    font-size: 0.9rem;
+  }
+
+  .copa-partido {
+    font-size: 0.85rem;
+    padding: 5px 2px;
+  }
+}
+/* ==============================================
+   AJUSTE PARA QUE NADA SE SALGA EN MÓVIL
+   ============================================== */
+
+@media (max-width: 480px) {
+  /* 1. Reducimos el espacio del contenedor principal */
+  main {
+    padding: 20px 8px !important; /* Menos margen a los lados */
+  }
+
+  .clasificacion-container {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* 2. Hacemos los grupos más compactos */
+  .copa-grupo {
+    margin-bottom: 16px;
+    border-radius: 12px; /* Esquinas un poco más pequeñas */
+  }
+
+  .copa-header {
+    padding: 12px 14px;
+    min-height: 50px;
+  }
+
+  .copa-header h2 {
+    font-size: 1rem;
+  }
+
+  /* 3. Ajustamos la rejilla de equipos (2 columnas pero con menos espacio) */
+  .copa-equipos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .copa-equipo {
+    font-size: 0.75rem; /* Texto más pequeño para nombres largos */
+    gap: 4px;
+  }
+
+  .copa-equipo img {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* 4. Reducimos el padding de las jornadas cuando se abre el grupo */
+  .copa-contenido {
+    padding: 12px 8px; /* Reducción drástica del espacio interior */
+  }
+
+  .copa-jornada {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  /* 5. Aseguramos que los lemas laterales no molesten */
+  html::before, 
+  html::after {
+    display: none !important; /* Oculta "UN POBO UN SENTIMENTO" en móviles */
+  }
+}
+
+@media (max-width: 480px) {
+  .copa-grupo {
+    border-radius: 20px; /* Un poco menos en móvil para aprovechar espacio */
+  }
+
+  .copa-header {
+    padding: 15px 20px;
+  }
+
+  .copa-jornada {
+    border-radius: 18px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .copa-grupo {
+    border-radius: 20px; /* El contenedor es más pequeño en móvil */
+  }
+
+  .copa-header {
+    padding: 15px 20px;
+    /* AÑADIDO: La cabecera se adapta al nuevo radio del contenedor */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
+  /* ... el resto de tus estilos para móvil ... */
+}
+
+@media (max-width: 480px) {
+  /* Espacio entre jornadas cuando están en una sola columna */
+  .copa-grupo.abierto .copa-contenido {
+    gap: 8px;        /* Espacio muy pequeño entre cajas */
+    padding: 10px 8px;
+  }
+
+  .copa-jornada {
+    margin-bottom: 0; /* Eliminamos el margen inferior para que mande el gap del grid */
+    padding: 12px;    /* Un poco menos de aire interno */
+  }
+
+  .copa-clasificacion {
+    margin-top: 5px;  /* Casi pegado a la última jornada */
+  }
+}

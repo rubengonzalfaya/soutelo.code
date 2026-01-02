@@ -1,0 +1,572 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+/* ===== VARIABLES ===== */
+:root {
+  --azul-oscuro: #002b5c;
+  --azul-claro: #0077ff;
+  --blanco: #ffffff;
+  --rojo: #e63946;
+  --borde-suave: #eef4ff;
+  --sombra: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== ESTRUCTURA GLOBAL ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(90deg, #eaf1fb 0%, #ffffff 50%, #eaf1fb 100%);
+  color: var(--azul-oscuro);
+  overflow-x: hidden;
+  position: relative;
+  /* IMPORTANTE: Eliminamos el padding-top aquí, ya que el header es sticky */
+  /* padding-top: 80px; */ 
+}
+
+/* ===== BARRAS LATERALES ===== */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 14px;
+  height: 100vh;
+  z-index: -1;
+  background: linear-gradient(to bottom, var(--rojo), #0057b8 90%, var(--azul-oscuro));
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+}
+body::before { left: 0; }
+body::after { right: 0; }
+
+/* ===== LEMAS LATERAIS ===== */
+html::before,
+html::after {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--azul-oscuro);
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  z-index: 0;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+html::before { content: "UN POBO"; left: 30px; }
+html::after  { content: "UN SENTIMENTO"; right: 30px; }
+
+@media (max-width: 1024px) {
+  html::before,
+  html::after {
+    display: none;
+  }
+}
+
+/* ===== HEADER (CORREGIDO: STICKY) ===== */
+header {
+  width: 100%;
+  /* CAMBIO CLAVE: Usamos sticky para que se quede arriba sin tapar el inicio del body */
+  position: sticky; 
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, var(--azul-oscuro), #0057b8, #4da3ff);
+  padding: 10px 30px;
+  color: var(--blanco);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.3s ease;
+}
+.logo img:hover { transform: scale(1.05); }
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.menu li a {
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.menu li a:hover,
+.menu li a.active {
+  background: var(--rojo);
+  color: var(--blanco);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--blanco);
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+/* ===== CONTENIDO (CORREGIDO: PADDING INICIAL) ===== */
+.calendario {
+  text-align: center;
+  /* Se reduce a 60px porque el header sticky no ocupa ese espacio inicial */
+  padding: 60px 20px 80px; 
+  flex: 1;
+}
+
+.calendario h1 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  position: relative;
+}
+.calendario h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--rojo);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.calendario .descripcion {
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+/* ===== BLOQUES DE VOLTA ===== */
+.volta {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f8ff 100%);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  padding: 30px 25px 40px;
+  max-width: 1000px;
+  margin: 40px auto;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.volta h2 {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  padding: 14px 0;
+  border-radius: 10px;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 1px;
+  width: 85%;
+  max-width: 340px;
+  margin: -10px auto 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.volta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(90deg, var(--rojo) 0%, #0057b8 100%);
+  border-radius: 20px 20px 0 0;
+  opacity: 0.1;
+}
+
+/* Grid por defecto (Mobile First) - 1 columna */
+.calendario-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 15px;
+  align-items: stretch;
+}
+
+/* ===== TARJETAS DE JORNADA ===== */
+.jornada-card {
+  background: var(--blanco);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  padding: 20px 10px 25px; 
+  transition: transform 0.2s ease, background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  height: 100%;
+  width: 100%;
+}
+.jornada-card:hover {
+  transform: scale(1.03);
+  background: #f7faff;
+}
+
+.jornada-card h2 {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 6px 0;
+  border-radius: 8px;
+}
+
+.jornada-card p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--azul-oscuro);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.jornada-card img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+}
+
+.icono {
+  font-weight: 700;
+  color: var(--rojo);
+  font-size: 0.9rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: linear-gradient(90deg, var(--azul-oscuro), #0057b8);
+  color: var(--blanco);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);
+  margin-top: auto;
+}
+footer::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--rojo);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ===== RESPONSIVE (MENÚ MÓVIL Y GRID) ===== */
+
+/* Pantallas de Móvil pequeño (hasta 550px) - 1 columna (YA ES EL DEFAULT) */
+@media (max-width: 550px) {
+  .calendario-grid {
+    max-width: 95%; 
+    padding: 0 10px;
+  }
+}
+
+/* Tabletas y Escritorios pequeños (551px a 1024px) - 2 columnas y menú móvil */
+@media (min-width: 551px) {
+  /* Habilitar 2 columnas */
+  .calendario-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .jornada-card {
+    padding: 16px 10px 20px; 
+  }
+
+  .jornada-card h2 {
+    font-size: 1rem;
+  }
+
+  .jornada-card img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .icono {
+    font-size: 0.85rem;
+  }
+}
+
+/* Reglas de MENU MÓVIL (Menú hamburguesa) */
+@media (max-width: 1024px) {
+  /* El menú principal se oculta y se posiciona */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 60px; /* Caer justo debajo de la navbar */
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    background: #06335f;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  }
+  /* Clase activa para mostrar el menú */
+  .menu.active { display: flex; }
+  /* Mostrar el botón hamburguesa */
+  .menu-toggle { display: block; }
+}
+
+/* Desktop (más de 1025px) - 3 columnas y menú visible */
+@media (min-width: 1025px) {
+  .calendario-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ===== SCROLLBAR PREMIUM NEON ===== */
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* pista con gradiente suave */
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #eaf1fb, #dbe9ff);
+  border-radius: 20px;
+}
+
+/* thumb con gradiente neon + brillo */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--azul-oscuro), var(--azul-claro));
+  border-radius: 20px;
+  box-shadow: 0 0 8px rgba(0, 120, 255, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* hover efecto de “energia” */
+::-webkit-scrollbar-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(0, 120, 255, 1);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--azul-claro) #dbe9ff;
+}
+
+/* Estilo para la jornada actual */
+.jornada-actual {
+  border: 2px solid var(--rojo); 
+  background: #eef4ff !important; 
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.4); 
+  z-index: 10; 
+}
+
+/* Ajuste para que el título de la jornada actual también destaque */
+.jornada-actual h2 {
+  background: var(--rojo); 
+}
+
+.jornada-actual:hover {
+  transform: scale(1.08);
+}
+
+/* ===== ANIMACIONES DE ENTRADA (SCROLL) ===== */
+
+/* Estado inicial: invisible y un poco más abajo */
+.jornada-card {
+  opacity: 0; 
+  transform: translateY(40px); 
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Estado final: cuando el JS detecta que está en pantalla */
+.jornada-card.aparecer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* IMPORTANTE: Cuando pasamos el ratón, queremos que la reacción sea rápida */
+.jornada-card.aparecer:hover {
+  transform: scale(1.03);
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+/* ===== BOTÓN VOLVER ARRIBA ===== */
+#scroll-top-btn {
+  position: fixed;
+  bottom: 25px; 
+  right: 25px; 
+  z-index: 1000; 
+  background-color: var(--rojo);
+  color: var(--blanco);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0; 
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#scroll-top-btn:hover {
+  background-color: #d12e3b; 
+  transform: scale(1.1);
+}
+
+#scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#scroll-top-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+  #scroll-top-btn {
+    width: 45px;
+    height: 45px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* ===== ESTILO PARA EL BOTÓN UBICACIÓN (MAPS) - CENTRADO Y BLANCO ===== */
+.mapa-btn {
+  margin: 10px auto 0 auto; 
+  width: 80%;
+  max-width: 150px;
+  background-color: var(--blanco); 
+  color: var(--azul-oscuro) !important; 
+  border: 2px solid var(--azul-oscuro); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.mapa-btn:hover {
+  background-color: var(--rojo); 
+  color: var(--blanco) !important; 
+  border-color: var(--rojo); 
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mapa-btn svg {
+  stroke: currentColor;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* ===== CUENTA ATRÁS (COUNTDOWN) - ESTILOS NUEVOS ===== */
+
+.countdown {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    padding: 5px 0;
+    border-radius: 6px;
+}
+
+/* Estilo destacado solo para la JORNADA ACTUAL */
+.jornada-actual .countdown {
+    background: var(--rojo); 
+    color: var(--blanco); 
+    padding: 8px 10px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    border: none;
+}
+
+/* Estilo para los partidos YA JUGADOS */
+.countdown.played {
+    color: green;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.jornada-actual .countdown.played {
+    background: transparent;
+    color: var(--azul-oscuro);
+    box-shadow: none;
+}
+
+/* Estilo para los partidos MUY PRÓXIMOS (en el mismo día) */
+.countdown.imminent {
+    color: var(--rojo);
+    animation: blink-red 1s infinite;
+}
+
+@keyframes blink-red {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}

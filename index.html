@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AD Soutelo - Inicio</title>
+  <link rel="icon" type="image/png" href="img/escudos/AD Soutelo.ico">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== Header / Menú ===== -->
+<header>
+  <nav class="navbar">
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <div class="logo">
+      <span>AD SOUTELO</span>
+      <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo">
+    </div>
+
+    <ul id="menu" class="menu">
+      <li><a href="index.html" class="active">INICIO</a></li>
+      <li><a href="quen-somos.html">QUEN SOMOS</a></li>
+      <li><a href="plantilla.html">PLANTEL</a></li>
+      <li><a href="clasificacion.html">CLASIFICACIÓN</a></li>
+      <li><a href="resultados.html">RESULTADOS</a></li>
+      <li><a href="calendario.html">CALENDARIO</a></li>
+              <li><a href="copa.html">COPA</a></li>
+      <li><a href="noticias.html">NOTICIAS</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+
+ <!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo" class="escudo-hero">
+    <h1>AD SOUTELO</h1>
+    <p class="lema">Un pobo, un sentimento.</p>
+    <a href="quen-somos.html" class="btn-hero">COÑÉCENOS</a>
+  </div>
+</section>
+
+
+    <!-- ===== ÚLTIMO RESULTADO ===== -->
+    <section class="ultimo-resultado">
+      <h2>Último Resultado</h2>
+      <div class="resultado-card">
+        <div class="equipo">
+          <img src="" alt="">
+          <span></span>
+        </div>
+        <div class="marcador">
+          <span class="goles"></span>
+        </div>
+        <div class="equipo">
+          <img src="" alt="">
+          <span></span>
+        </div>
+      </div>
+      <a href="resultados.html" class="btn-secundario">Ver todos os resultados</a>
+    </section>
+
+    <!-- ===== MINI CLASIFICACIÓN ===== -->
+    <section class="mini-clasificacion">
+      <h2>Clasificación Actual</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Pos</th>
+            <th>Equipo</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody id="mini-clasificacion-body">
+          <!-- Se llenará automáticamente -->
+        </tbody>
+      </table>
+      <a href="clasificacion.html" class="btn-secundario">Ver Clasificación Completa</a>
+    </section>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const urlResultados = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDah3Maxt1AFxeZXY2FlTidabBuMYXLUXsZ7Un4jWUYBS_d25iMjvk34fkiw8nbE65MG0hBwKkJorD/pub?gid=0&single=true&output=csv";
+
+  fetch(urlResultados)
+    .then(res => res.text())
+    .then(data => {
+      const filas = data
+        .split("\n")
+        .map(r => r.replace(/\r/g, "").replace(/"/g, "").split(","))
+        .filter(r => r.some(c => c.trim() !== ""));
+
+      // Quitamos cabecera
+      const resultados = filas.slice(1);
+
+      // Filtramos solo partidos donde participe el Soutelo
+      const partidosSoutelo = resultados.filter(r =>
+        r[1]?.toUpperCase().includes("SOUTELO") || r[3]?.toUpperCase().includes("SOUTELO")
+      );
+
+      // Tomamos el último (última jornada)
+      const ultimo = partidosSoutelo[partidosSoutelo.length - 1];
+      if (!ultimo) return;
+
+      const local = ultimo[1].trim();
+      const golesLocal = ultimo[2].trim();
+      const visitante = ultimo[3].trim();
+      const golesVisitante = ultimo[4].trim();
+
+      // Escudos (igual que en resultados.js)
+      const escudos = {
+        "AD SOUTELO": "img/escudos/AD Soutelo.png",
+        "ALXÉN B": "img/escudos/ALXEN B.png",
+        "AMEIXOA FC": "img/escudos/AMEIXOA.png",
+        "ATL. SAN MARTIN": "img/escudos/ATL. SAN MARTIN.jpg",
+        "BAIXO MIÑO": "img/escudos/BAIXO MIÑO.png",
+        "CASAL CF": "img/escudos/CASAL FC.png",
+        "ENTENZA": "img/escudos/ENTENZA.png",
+        "HURACÁN DE MEDER": "img/escudos/HURACAN DE MEDER.png",
+        "PARDERRUBIAS": "img/escudos/PARDERRUBIAS.png",
+        "SAN ESTEBAN": "img/escudos/SAN ESTEBAN.png",
+        "SANTA EULALIA": "img/escudos/SANTA EULALIA.png",
+        "SD SAN MARTIN": "img/escudos/SD SAN MARTIN.png"
+      };
+
+      const escudoLocal = escudos[local.toUpperCase()] || "";
+      const escudoVisitante = escudos[visitante.toUpperCase()] || "";
+
+      // Inyectar los datos en el HTML existente
+      const resultadoCard = document.querySelector(".resultado-card");
+      if (!resultadoCard) return;
+
+      resultadoCard.innerHTML = `
+        <div class="equipo">
+          ${escudoLocal ? `<img src="${escudoLocal}" alt="${local}">` : ""}
+          <span>${local}</span>
+        </div>
+        <div class="marcador"><span class="goles">${golesLocal} - ${golesVisitante}</span></div>
+        <div class="equipo">
+          ${escudoVisitante ? `<img src="${escudoVisitante}" alt="${visitante}">` : ""}
+          <span>${visitante}</span>
+        </div>
+      `;
+    })
+    .catch(err => console.error("Erro cargando o último resultado:", err));
+});
+</script>
+
+
+    <!-- ===== PRÓXIMO PARTIDO ===== -->
+<section class="proximo-partido">
+  <h2>Próximo Partido</h2>
+  <div class="partido-card">
+    <div class="equipo">
+      <img src="" alt="">
+      <span></span>
+    </div>
+
+
+    
+    <div class="info">
+      <p><strong>vs</strong></p>
+      <p>Domingo 4 de Xaneiro · 11:00</p>
+      <p>Campo Chan de Castro</p>
+    </div>
+
+    <div class="equipo">
+      <img src="" alt="">
+      <span></span>
+    </div>
+  </div>
+  <a href="calendario.html" class="btn-secundario">Ver calendario completo</a>
+
+</section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>AD SOUTELO · Un pobo, un sentimento.</p>
+  </footer>
+
+<!-- ===== Script Mini Clasificación ===== -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const urlSheet = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDah3Maxt1AFxeZXY2FlTidabBuMYXLUXsZ7Un4jWUYBS_d25iMjvk34fkiw8nbE65MG0hBwKkJorD/pub?gid=1895631928&single=true&output=csv";
+  const tbody = document.getElementById("mini-clasificacion-body");
+
+  fetch(urlSheet)
+    .then(res => res.text())
+    .then(csv => {
+      const rows = csv.trim().split("\n").map(r => r.split(","));
+      tbody.innerHTML = "";
+
+      // ✅ saltamos la primera fila (cabecera o vacía)
+      const data = rows.slice(1);
+
+      // mostrar solo las 5 primeras filas de datos reales
+      data.slice(0, 5).forEach(r => {
+        const posicion = r[0]?.trim() || "-";
+        const logoURL = r[1]?.trim() || "";
+        const equipo = r[2]?.trim() || "-";
+        const puntos = r[4]?.trim() || "-";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${posicion}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+              ${logoURL ? `<img src="${logoURL}" alt="${equipo}" style="width:22px;height:22px;border-radius:50%;object-fit:cover;">` : ""}
+              <span>${equipo}</span>
+            </div>
+          </td>
+          <td>${puntos}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    })
+    .catch(err => console.error("Erro cargando a clasificación:", err));
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 🔗 URL pública del Google Sheets (ya en formato CSV)
+  const urlCalendario = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQx_NGCplEL7SLWGd2w0D3s2FwvoOB1PRMZl0VOoXU18WDbd6QUMco-rFEoEvmoNPBYQXfhy3gX05NB/pub?gid=931442747&single=true&output=csv";
+
+  // 🛡️ Escudos (ajusta los nombres según tus archivos en /img/escudos)
+  const escudos = {
+    "AD SOUTELO": "img/escudos/AD Soutelo.png",
+    "ALXÉN B": "img/escudos/ALXEN B.png",
+    "AMEIXOA FC": "img/escudos/AMEIXOA.png",
+    "ATL. SAN MARTIN": "img/escudos/ATL. SAN MARTIN.jpg",
+    "BAIXO MIÑO": "img/escudos/BAIXO MIÑO.png",
+    "CASAL CF": "img/escudos/CASAL FC.png",
+    "ENTENZA": "img/escudos/ENTENZA.png",
+    "HURACÁN DE MEDER": "img/escudos/HURACAN DE MEDER.png",
+    "PARDERRUBIAS": "img/escudos/PARDERRUBIAS.png",
+    "SAN ESTEBAN": "img/escudos/SAN ESTEBAN.png",
+    "SANTA EULALIA": "img/escudos/SANTA EULALIA.png",
+    "SD SAN MARTIN": "img/escudos/SD SAN MARTIN.png"
+  };
+
+  fetch(urlCalendario)
+    .then(res => res.text())
+    .then(text => {
+      const rows = text.split("\n").map(r => r.split(","));
+      const data = rows.slice(1); // Saltamos cabecera
+
+      const hoy = new Date();
+
+// 📅 Mostrar una jornada concreta (por exemplo, a 8)
+const jornadaObjetivo = "13";
+const proximo = data.find(r => r[0].trim() === jornadaObjetivo);
+
+
+      if (!proximo) return;
+
+      const [jornada, local, visitante, fecha, hora, campo] = proximo.map(v => v.trim());
+      const escLocal = escudos[local.toUpperCase()] || "";
+      const escVisita = escudos[visitante.toUpperCase()] || "";
+      const lugar = local.toUpperCase().includes("SOUTELO") ? "🏟️ En casa" : "🚗 Fora";
+
+      // 🧩 Reemplazar contenido en la tarjeta
+      const card = document.querySelector(".partido-card");
+      if (!card) return;
+
+      card.innerHTML = `
+        <div class="equipo">
+          ${escLocal ? `<img src="${escLocal}" alt="${local}">` : ""}
+          <span>${local}</span>
+        </div>
+        <div class="info">
+          <p><strong>vs</strong></p>
+          <p><em>Xornada ${jornada}</em></p>
+          <p>${fecha} · ${hora}</p>
+          <p>${campo}</p>
+          <p>${lugar}</p>
+        </div>
+        <div class="equipo">
+          ${escVisita ? `<img src="${escVisita}" alt="${visitante}">` : ""}
+          <span>${visitante}</span>
+        </div>
+      `;
+    })
+    .catch(err => console.error("Erro cargando o calendario:", err));
+});
+</script>
+
+</body>
+</html>

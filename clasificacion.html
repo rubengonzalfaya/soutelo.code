@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AD Soutelo - Clasificación</title>
+  <link rel="icon" type="image/png" href="img/escudos/AD Soutelo.png">
+  <link rel="stylesheet" href="css/clasificacion.css">
+  <script src="js/clasificacion.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== Header / Menú ===== -->
+  <header>
+    <nav class="navbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+      <div class="logo">
+        <span>AD SOUTELO</span>
+        <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo">
+      </div>
+      <ul id="menu" class="menu">
+        <li><a href="index.html">INICIO</a></li>
+        <li><a href="quen-somos.html">QUEN SOMOS</a></li>
+        <li><a href="plantilla.html">PLANTEL</a></li>
+        <li><a href="clasificacion.html" class="active">CLASIFICACIÓN</a></li>
+        <li><a href="resultados.html">RESULTADOS</a></li>
+        <li><a href="calendario.html">CALENDARIO</a></li>
+              <li><a href="copa.html">COPA</a></li>
+
+                <li><a href="noticias.html">NOTICIAS</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main>
+    <section class="clasificacion-completa">
+      <h1>Clasificación Liga 2025/26</h1>
+
+      <div class="clasificacion-container">
+        <div class="tabla-wrapper">
+          <table class="tabla-clasificacion">
+            <thead>
+              <tr>
+                <th data-tooltip="Posición en la tabla">Pos</th>
+                <th data-tooltip="Nombre del equipo">Equipo</th>
+                <th data-tooltip="Partidos jugados">PJ</th>
+                <th data-tooltip="Puntos">Pts</th>
+                <th data-tooltip="Victorias">G</th>
+                <th data-tooltip="Empates">E</th>
+                <th data-tooltip="Derrotas">D</th>
+                <th data-tooltip="Goles a favor">GF</th>
+                <th data-tooltip="Goles en contra">GC</th>
+                <th data-tooltip="Diferencia de goles">DG</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-clasificacion-body">
+              <!-- Los datos se generan con JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>AD Soutelo · Un pobo, un sentimento.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("menu");
+      toggle.addEventListener("click", () => menu.classList.toggle("active"));
+      document.querySelectorAll("#menu a").forEach(link =>
+        link.addEventListener("click", () => menu.classList.remove("active"))
+      );
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AD Soutelo - Xogador</title>
+
+  <link rel="icon" type="image/png" href="img/escudos/AD Soutelo.png">
+  <link rel="stylesheet" href="css/jugador.css" />
+  <script src="js/jugador.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav class="navbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+      <div class="logo">
+        <span>AD SOUTELO</span>
+        <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo">
+      </div>
+
+      <ul id="menu" class="menu">
+        <li><a href="index.html">INICIO</a></li>
+        <li><a href="quen-somos.html">QUEN SOMOS</a></li>
+        <li><a href="plantilla.html" class="active">PLANTEL</a></li>
+        <li><a href="clasificacion.html">CLASIFICACIÓN</a></li>
+        <li><a href="resultados.html">RESULTADOS</a></li>
+        <li><a href="calendario.html">CALENDARIO</a></li>
+              <li><a href="copa.html">COPA</a></li>
+
+        <li><a href="noticias.html">NOTICIAS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="jugador-main">
+    <div id="cargando" class="cargando">
+      <p>Cargando datos do xogador...</p>
+    </div>
+
+    <!-- Perfil del jugador -->
+    <section class="perfil-jugador">
+      <div class="foto-jugador">
+        <img id="foto-jugador" src="img/jugadores/default.png" alt="Foto xogador" />
+      </div>
+
+<div class="datos-jugador">
+  <h1 id="nombre-jugador">Nome Apelidos</h1>
+  <p class="dorsal">Dorsal: <span id="dorsal"></span></p>
+  <p class="edad">Idade: <span id="edad"></span></p> <!-- Edad -->
+  <p class="pie">Pé dominante: <span id="pie"></span></p> <!-- Pie -->
+  <p class="localidad">Localidade: <span id="localidad"></span></p> <!-- Localidad -->
+  <p class="posicion">Posición: <span id="posicion"></span></p> <!-- Posición -->
+  <p class="procedencia">Anos no Soutelo: <span id="procedencia"></span></p> <!-- Procedencia -->
+  
+  <div class="trayectoria-jugador">
+    <h2>Traxectoria</h2>
+    <div id="trayectoria-lista" class="trayectoria-lista"></div>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- Estadísticas del jugador -->
+    <section class="estadisticas">
+      <h2>Estatísticas 2025/26</h2>
+      <div class="stats-grid">
+        <div class="stat"><span id="goles">0</span><p>Goles</p></div>
+        <div class="stat"><span id="asistencias">0</span><p>Asistencias</p></div>
+        <div class="stat"><span id="amarillas">0</span><p>Amarelas</p></div>
+        <div class="stat"><span id="rojas">0</span><p>Vermellas</p></div>
+        <div class="stat"><span id="partidos">0</span><p>Partidos</p></div>
+        <div class="stat"><span id="goles-generados">0</span><p>Goles Xerados / Partido</p></div>
+        <div class="stat"><span id="goles-x-partido">0</span><p>Goles por partido</p></div>
+        <div class="stat"><span id="gmasa">0</span><p>G+A</p></div>
+      </div>
+    </section>
+
+    </section>
+    <div class="back-to-plantilla-container">
+      <a href="plantilla.html" class="btn-back-to-plantilla">← Volver a Plantilla</a>
+    </div>
+  </main>
+  </body>
+</html>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>AD Soutelo · Un pobo, un sentimento.</p>
+  </footer>
+</body>
+</html>

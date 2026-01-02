@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AD Soutelo · Copa</title>
+
+  <link rel="icon" href="img/escudos/AD Soutelo.ico">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/copa.css">
+
+  <script src="js/main.js" defer></script>
+  <script src="js/copa.js" defer></script>
+  <script src="js/copa_clasificación.js" defer></script>
+</head>
+
+<body class="copa-page">
+
+<header>
+  <nav class="navbar">
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <div class="logo">
+      <span>AD SOUTELO</span>
+      <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo">
+    </div>
+    <ul id="menu" class="menu">
+      <li><a href="index.html">INICIO</a></li>
+      <li><a href="plantilla.html">PLANTEL</a></li>
+      <li><a href="clasificacion.html">CLASIFICACIÓN</a></li>
+      <li><a href="resultados.html">RESULTADOS</a></li>
+      <li><a href="calendario.html">CALENDARIO</a></li>
+      <li><a href="copa.html" class="active">COPA</a></li>
+              <li><a href="noticias.html">NOTICIAS</a></li>
+
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="clasificacion-completa">
+    <h1>Copa 2025/26</h1>
+    <p class="subtitulo-copa">O que é noso</p>
+  </section>
+
+  <div class="clasificacion-container">
+
+<!-- =======================
+     GRUPO A
+======================= -->
+<section class="copa-grupo" data-grupo>
+  <div class="copa-header">
+    <h2>Grupo A</h2>
+    <span class="flecha">▼</span>
+  </div>
+
+  <div class="copa-equipos" data-equipos="BAIXO MIÑO,CASAL,HURACÁN,ALXÉN B"></div>
+
+  <div class="copa-contenido">
+    <div class="copa-jornada">
+      <h3>Xornada 1</h3>
+      <div class="copa-partido">Baixo Miño - Huracán</div>
+      <div class="copa-partido">Alxén B - Casal</div>
+    </div>
+
+    <div class="copa-jornada">
+      <h3>Xornada 2</h3>
+      <div class="copa-partido">Alxén B - Huracán</div>
+      <div class="copa-partido">Casal - Baixo Miño</div>
+    </div>
+
+    <div class="copa-jornada">
+      <h3>Xornada 3</h3>
+      <div class="copa-partido">Huracán - Casal</div>
+      <div class="copa-partido">Baixo Miño - Alxén B</div>
+    </div>
+
+    <div class="copa-clasificacion">
+  <h3>Clasificación Grupo A</h3>
+
+  <div class="tabla-wrapper">
+    <table class="tabla-clasificacion">
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Equipo</th>
+          <th>PJ</th>
+          <th>Pts</th>
+          <th>G</th>
+          <th>E</th>
+          <th>P</th>
+          <th>GF</th>
+          <th>GC</th>
+          <th>DG</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-clasificacion-copa-a">
+        <!-- Sheets -->
+      </tbody>
+    </table>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- =======================
+     GRUPO B
+======================= -->
+<section class="copa-grupo" data-grupo>
+  <div class="copa-header">
+    <h2>Grupo B</h2>
+    <span class="flecha">▼</span>
+  </div>
+
+  <div class="copa-equipos" data-equipos="ENTENZA,AMEIXOA,SAN ESTEBAN,ATL. SAN MARTÍN"></div>
+
+  <div class="copa-contenido">
+    <div class="copa-jornada">
+      <h3>Xornada 1</h3>
+      <div class="copa-partido">Entenza - San Esteban</div>
+      <div class="copa-partido">Atl. San Martín - Ameixoa</div>
+    </div>
+
+    <div class="copa-jornada">
+      <h3>Xornada 2</h3>
+      <div class="copa-partido">Atl. San Martín - San Esteban</div>
+      <div class="copa-partido">Ameixoa - Entenza</div>
+    </div>
+
+    <div class="copa-jornada">
+      <h3>Xornada 3</h3>
+      <div class="copa-partido">San Esteban - Ameixoa</div>
+      <div class="copa-partido">Entenza - Atl. San Martín</div>
+    </div>
+
+      <div class="copa-clasificacion">
+  <h3>Clasificación Grupo B</h3>
+
+  <div class="tabla-wrapper">
+    <table class="tabla-clasificacion">
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Equipo</th>
+          <th>PJ</th>
+          <th>Pts</th>
+          <th>G</th>
+          <th>E</th>
+          <th>P</th>
+          <th>GF</th>
+          <th>GC</th>
+          <th>DG</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-clasificacion-copa-b">
+        <!-- Sheets -->
+      </tbody>
+    </table>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- =======================
+     GRUPO C
+======================= -->
+<section class="copa-grupo" data-grupo>
+  <div class="copa-header">
+    <h2>Grupo C</h2>
+    <span class="flecha">▼</span>
+  </div>
+
+  <div class="copa-equipos" data-equipos="STA. EULALIA,PARDERRUBIAS,SAN MARTÍN,AD SOUTELO"></div>
+<div class="copa-contenido">
+  <div class="copa-jornada">
+    <h3>Xornada 1</h3>
+    <div class="copa-partido">Sta. Eulalia - San Martín</div>
+    <div class="copa-partido">AD Soutelo - Parderrubias</div>
+  </div>
+
+  <div class="copa-jornada">
+    <h3>Xornada 2</h3>
+    <div class="copa-partido">AD Soutelo - San Martín</div>
+    <div class="copa-partido">Parderrubias - Sta. Eulalia</div>
+  </div>
+
+  <div class="copa-jornada">
+    <h3>Xornada 3</h3>
+    <div class="copa-partido">San Martín - Parderrubias</div>
+    <div class="copa-partido">Sta. Eulalia - AD Soutelo</div>
+  </div>
+
+  <div class="copa-clasificacion">
+  <h3>Clasificación Grupo C</h3>
+
+  <div class="tabla-wrapper">
+    <table class="tabla-clasificacion">
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Equipo</th>
+          <th>PJ</th>
+          <th>Pts</th>
+          <th>G</th>
+          <th>E</th>
+          <th>P</th>
+          <th>GF</th>
+          <th>GC</th>
+          <th>DG</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-clasificacion-copa-c">
+        <!-- Sheets -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+</div>
+
+  
+</section>
+  </div>
+<section class="copa-funcionamento">
+  <h2>Funcionamento da Copa</h2>
+
+  <p>
+    A Copa comeza con <strong>fase de grupos</strong>, con
+    <strong>tres grupos de catro equipos</strong>.
+    En cada grupo xogaranse <strong>tres xornadas</strong>,
+    cun sistema de <strong>liga a unha volta</strong>.
+  </p>
+
+  <p>
+    Clasifícanse os <strong>dous primeiros de cada grupo</strong> e
+    os <strong>dous mellores terceiros</strong>, que accederán as
+    <strong>eliminatorias</strong>.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <p>AD SOUTELO · Un pobo, un sentimento</p>
+</footer>
+
+</body>
+</html>

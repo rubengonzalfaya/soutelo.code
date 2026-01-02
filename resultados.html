@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AD Soutelo - Resultados</title>
+  <link rel="icon" type="image/png" href="img/escudos/AD Soutelo.png">
+  <link rel="stylesheet" href="css/resultados.css">
+  <script src="js/resultados.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <nav class="navbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+      <div class="logo">
+        <span>AD SOUTELO</span>
+        <img src="img/escudos/AD Soutelo.png" alt="Escudo AD Soutelo">
+      </div>
+      <ul id="menu" class="menu">
+        <li><a href="index.html">INICIO</a></li>
+        <li><a href="quen-somos.html">QUEN SOMOS</a></li>
+        <li><a href="plantilla.html">PLANTEL</a></li>
+        <li><a href="clasificacion.html">CLASIFICACIÓN</a></li>
+        <li><a href="resultados.html" class="active">RESULTADOS</a></li>
+        <li><a href="calendario.html">CALENDARIO</a></li>
+                      <li><a href="copa.html">COPA</a></li>
+
+        <li><a href="noticias.html">NOTICIAS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main>
+    <section class="resultados-section">
+      <h1>Resultados da Liga 2025/26</h1>
+
+      <div class="tabla-wrapper">
+
+<div class="selector-jornada-container">
+  <label for="selector-jornada">Selecciona unha xornada:</label>
+  <select id="selector-jornada"></select>
+</div>
+
+<table class="tabla-resultados">
+  <thead>
+    <tr>
+      <th>Local</th>
+      <th>Resultado</th>
+      <th>Visitante</th>
+    </tr>
+  </thead>
+  <tbody id="tabla-resultados-body">
+    <!-- Se llena dinámicamente -->
+  </tbody>
+</table>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>AD Soutelo · Un pobo, un sentimento.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menu-toggle");
+      const menu = document.getElementById("menu");
+      toggle.addEventListener("click", () => menu.classList.toggle("active"));
+      document.querySelectorAll("#menu a").forEach(link =>
+        link.addEventListener("click", () => menu.classList.remove("active"))
+      );
+    });
+  </script>
+</body>
+</html>
